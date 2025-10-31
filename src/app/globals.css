@@ -1,0 +1,87 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paleta corporativa */
+:root {
+  --brand: 226 74% 58%;       /* rojo suave (ajustable) */
+  --brand-2: 200 85% 55%;     /* cian/celeste para acentos secundarios */
+  --bg: 215 20% 7%;
+  --card: 220 14% 16%;
+  --glass: 215 18% 10%;
+}
+
+*,
+*:before,
+*:after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body { background: hsl(var(--bg)); }
+
+/* Fondos radiales */
+.bg-radial {
+  background:
+    radial-gradient(800px 400px at 20% -10%, hsla(var(--brand) / .16), transparent 60%),
+    radial-gradient(1000px 500px at 80% -20%, hsla(var(--brand-2) / .14), transparent 62%);
+}
+
+.bg-radial-2 {
+  background:
+    radial-gradient(900px 900px at 50% 110%, rgba(10,10,20,.6), transparent 60%);
+}
+
+/* Tipografía base (vía next/font) */
+:root { --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"; }
+html { font-family: var(--font-sans); }
+
+/* Helpers de UI */
+.card {
+  @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur shadow-xl;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm transition;
+}
+.btn:hover { @apply bg-white/10; }
+.btn-primary {
+  @apply border-transparent bg-brand/20 text-white;
+  box-shadow: 0 0 0 1px hsl(var(--brand) / .35) inset;
+}
+.btn-primary:hover { background-color: hsl(var(--brand) / .28); }
+
+.badge {
+  @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium;
+}
+.badge-green { @apply bg-emerald-500/15 text-emerald-300; }
+.badge-rose  { @apply bg-rose-500/15 text-rose-300;  }
+.badge-gray  { @apply bg-slate-500/15 text-slate-300; }
+
+/* colores utilitarios */
+.text-brand { color: hsl(var(--brand)); }
+.bg-brand\/20 { background-color: hsl(var(--brand) / .20); }
+
+/* Tablas */
+.table-wrap {
+  @apply overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur;
+}
+.table {
+  @apply min-w-full text-sm;
+}
+.table thead {
+  @apply bg-white/5 text-left text-slate-400 sticky top-0 backdrop-blur;
+}
+.table th, .table td { @apply px-4 py-3; }
+.table tr { @apply border-t border-white/5; }
+.table tbody tr:hover { @apply bg-white/5; }
+
+/* Activo en navbar */
+.nav-active {
+  background: linear-gradient(180deg, hsl(var(--brand) / .25), hsl(var(--brand) / .18));
+  box-shadow: 0 6px 22px -8px hsl(var(--brand) / .65);
+}
+
+/* Ocultar el dock "N" de Next si aparece */
+#__next-build-watcher,
+[data-nextjs-dialog] { display: none !important; }

@@ -1,0 +1,32 @@
+// Firestore rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function userRole() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users  /$(request.auth.uid)).data.role
+        : null;
+    }
+
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /movimientos/{id} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if userRole() in ["admin","supervisor"];
+    }
+
+    match /personas/{id} {
+      allow read: if request.auth != null;
+      allow write: if userRole() == "admin";
+    }
+
+    // por defecto, sólo leer si está logueado
+    match /{document=**} {
+      allow read: if request.auth != null;
+    }
+  }
+}
